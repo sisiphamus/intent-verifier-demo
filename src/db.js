@@ -27,6 +27,17 @@ function initDb() {
       created_at TEXT DEFAULT (datetime('now')),
       FOREIGN KEY (user_id) REFERENCES users(id)
     );
+
+    CREATE TABLE IF NOT EXISTS task_shares (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      task_id INTEGER NOT NULL,
+      shared_with_user_id INTEGER NOT NULL,
+      shared_by_user_id INTEGER NOT NULL,
+      created_at TEXT DEFAULT (datetime('now')),
+      FOREIGN KEY (task_id) REFERENCES tasks(id),
+      FOREIGN KEY (shared_with_user_id) REFERENCES users(id),
+      FOREIGN KEY (shared_by_user_id) REFERENCES users(id)
+    );
   `);
 
   return db;
